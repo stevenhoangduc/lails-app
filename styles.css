@@ -52,6 +52,12 @@ p{margin:.6em 0;text-wrap:pretty}
 .head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{font-family:var(--serif);font-weight:600;font-size:1.65rem;letter-spacing:.01em;line-height:1;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;min-height:44px}
 .brand::after{content:"";width:.32em;height:.32em;border-radius:50%;margin-left:.12em;align-self:flex-end;margin-bottom:.2em;background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+/* Task 357: the Vietnamese brand line under the logo, outside the link so the link is still named "Lails". */
+.brand-block{display:flex;flex-direction:column;align-items:flex-start;flex:1 1 auto;min-width:0}
+.head-row .lang{flex-shrink:0}
+.head-row .lang a{white-space:nowrap}
+.brand-tag{display:block;margin-top:-3px;padding-bottom:4px;font-family:var(--sans);font-size:.78rem;font-weight:500;line-height:1.25;color:var(--muted);text-wrap:balance}
+@media (max-width:359px){.brand-tag{font-size:.7rem}.head-row .lang a{padding:0 10px}}
 .lang{display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--line)}
 .lang a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;font-size:.92rem;font-weight:600;color:var(--fg);text-decoration:none;transition:background .25s,color .25s}
 .lang a:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
