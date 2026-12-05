@@ -291,6 +291,17 @@ section{scroll-margin-top:84px}
   .card .sub{white-space:normal}
 }
 
+/* ---------- Official store badges (launch) ---------- */
+/* The badge images are used as supplied by Apple and Google (no recolouring, no outline, no shadow).
+   Apple: at least 40px tall on screen, clear space of a quarter of its height. The Google Play PNG
+   already holds its own clear space, so it is drawn taller (63px) to match the App Store badge (48px). */
+.store-badges{align-items:center;gap:16px}
+.store-badge{display:inline-block;line-height:0;padding:12px 0;border-radius:8px}
+.store-badge--google{padding:5px 0}
+.store-badge img{display:block;width:auto;height:48px}
+.store-badge--google img{height:63px}
+.store-badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 /* ---------- Season: winter (Task 328) ---------- */
 /* Switched on by data-season="winter" on each page's <body>; to switch it off, remove that
    attribute from every page (docs/TASKS.md Task 328 gives the one command). This block only
@@ -342,14 +353,3 @@ section{scroll-margin-top:84px}
   }
 }
 /* ---------- End of season ---------- */
-
-/* ---------- Official store badges (launch) ---------- */
-/* The badge images are used as supplied by Apple and Google (no recolouring, no outline, no shadow).
-   Apple: at least 40px tall on screen, clear space of a quarter of its height. The Google Play PNG
-   already holds its own clear space, so it is drawn taller (63px) to match the App Store badge (48px). */
-.store-badges{align-items:center;gap:16px}
-.store-badge{display:inline-block;line-height:0;padding:12px 0;border-radius:8px}
-.store-badge--google{padding:5px 0}
-.store-badge img{display:block;width:auto;height:48px}
-.store-badge--google img{height:63px}
-.store-badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
