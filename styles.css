@@ -39,6 +39,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--fg);background:var(--bg);overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* Task 382 tester fix: clip the tilted ticker band so phones keep the page at screen width; clip (not hidden) keeps the sticky cards working. */
+main{overflow-x:clip}
 img{max-width:100%}
 a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
@@ -293,8 +295,42 @@ section{scroll-margin-top:84px}
   .intro>:nth-child(6){animation-delay:.4s}
   .blob{animation:drift 18s ease-in-out infinite alternate}
   .stage{animation:rise 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
+  /* Task 382: the marquee band moves on its own; everything else below moves only with the scroll. */
+  .marquee-track{animation:marquee 40s linear infinite}
   @supports (animation-timeline:view()){
     .reveal{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    /* ---- Task 382: scroll-driven look (see "Home: Task 382 scroll-driven look" below) ---- */
+    /* The hero phone turns in 3D as it scrolls past; the words behind it slide apart. */
+    .hero .device{animation:tilt linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .kinetic-a{animation:slide-left linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .kinetic-b{animation:slide-right linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .hero .intro{animation:lift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+
+    /* The feature cards pin under the header and stack, one screen each; the phone screen turns in. */
+    .features .cards{display:block;width:min(1160px,100% - 2*var(--gutter));margin-inline:auto;padding:0;overflow:visible;scroll-snap-type:none;counter-reset:card}
+    .features .shot-card{position:sticky;top:80px;display:grid;justify-items:center;align-content:center;gap:4px;min-height:calc(100svh - 150px);margin:0 0 16vh;padding:56px 20px 28px;text-align:center;border-radius:36px;box-shadow:var(--shadow);counter-increment:card}
+    .features .shot-card:nth-child(2){top:94px}
+    .features .shot-card:nth-child(3){top:108px}
+    .features .shot-card:nth-child(4){top:122px}
+    .features .shot-card:last-child{margin-bottom:0}
+    .features .shot-card:hover{transform:none;box-shadow:var(--shadow)}
+    /* A pinned card keeps the view timeline of where it would have been, so its fade-in ends early, before it pins. */
+    .features .shot-card.reveal{animation-range:entry 0% entry 40%}
+    .features .shot-card::before{content:"0" counter(card);content:"0" counter(card) / "";position:absolute;top:14px;left:24px;font-family:var(--serif);font-weight:600;font-size:2.4rem;line-height:1;color:color-mix(in srgb,var(--accent) 45%,transparent)}
+    .features .shot-card img{width:auto;height:min(52svh,560px);max-width:100%;border:8px solid #0e0a0c;border-radius:34px;box-shadow:0 40px 60px -36px rgba(74,21,48,.7);animation:card-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .features .shot-card h3{font-size:clamp(1.5rem,1.1rem + 2vw,2.2rem);margin:18px 0 2px}
+
+    /* The founder band: the big number drifts, the photo settles in. */
+    .about-num{animation:drift-up linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .about-band .portrait{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .finale-word{animation:grow linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    @media (min-width:900px){
+      .features .shot-card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;justify-items:start;align-content:stretch;column-gap:clamp(32px,6vw,96px);padding:40px clamp(32px,6vw,96px);text-align:left}
+      .features .shot-card::before{position:static;grid-column:1;grid-row:1;align-self:end;font-size:clamp(4rem,2rem + 5vw,7rem)}
+      .features .shot-card img{grid-column:2;grid-row:1/-1;align-self:center;height:min(68svh,620px)}
+      .features .shot-card h3{grid-column:1;grid-row:2;margin:12px 0 6px}
+      .features .shot-card .tab{grid-column:1;grid-row:3;align-self:start;font-size:1.05rem}
+    }
   }
 }
 @keyframes drift{from{translate:0 0}to{translate:6% -5%}}
@@ -324,6 +360,63 @@ section{scroll-margin-top:84px}
 .store-badge--google img{height:72px}
 .store-badge:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .trademarks{grid-column:1/-1;margin:0;font-size:.78rem;line-height:1.5;color:var(--muted)}
+
+/* ---------- Home: Task 382 scroll-driven look ---------- */
+/* Kinetic brand words behind the hero phone, a phone that turns as you scroll, a marquee band,
+   feature cards that pin and stack, a full-bleed founder band and a closing call to action.
+   CSS only (the site has no scripts, Task 249). Scroll motion runs only where
+   the browser has scroll-driven animations and motion is allowed (see "Motion"); anywhere else the page is the still layout
+   below, with every word readable. Only transform and opacity move. */
+
+/* Hero: the big words behind the phone (decorative, aria-hidden). */
+.stage{position:relative;isolation:isolate}
+.kinetic{position:absolute;z-index:-1;top:50%;left:50%;translate:-50% -50%;margin:0;display:grid;justify-items:center;font-family:var(--serif);font-weight:600;font-size:clamp(6rem,40vw,13rem);line-height:.84;letter-spacing:-.04em;white-space:nowrap;pointer-events:none;user-select:none}
+.kinetic span{display:block}
+.kinetic-a{color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--accent) 50%,transparent)}
+.kinetic-b{color:color-mix(in srgb,var(--accent) 22%,transparent)}
+
+/* The marquee band: the app's own tab names, tilted, full width (decorative, aria-hidden; every name is in the list below). */
+.marquee{position:relative;z-index:1;width:calc(100% + 8vw);margin:0 -4vw;padding:16px 0;overflow:hidden;rotate:-2deg;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--onaccent);box-shadow:var(--glow)}
+.marquee-track{display:flex;width:max-content;margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(1.35rem,1rem + 2vw,2.4rem);line-height:1.2;white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center}
+.marquee-track span::after{content:"";width:.3em;height:.3em;margin:0 .7em;border-radius:50%;background:currentColor;opacity:.55}
+
+/* The founder band: full width, deep plum, with a big "50+" behind (the story's "more than 50 years"). */
+.block.about-band{overflow:clip;margin-top:clamp(40px,6vw,72px);background:linear-gradient(160deg,var(--plum),#1E0C16 75%);color:#FBF7F8}
+.about-num{position:absolute;z-index:-1;bottom:clamp(16px,4vw,56px);right:-.02em;margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(9rem,46vw,26rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(247,168,203,.22);pointer-events:none;user-select:none}
+.about-band .kicker{color:#F5C2D8}
+.about-band .title{color:#FBF7F8}
+.about-band .story-short p{color:#EFE3E8}
+.about-band .story-short .moment{color:#F5C2D8}
+.about-band .story-short .invite,.about-band .signature{color:#F7A8CB}
+.about-band .signature::before{background:linear-gradient(90deg,#F7A8CB,#E7C6EE)}
+
+/* The closing call to action: a huge LAILS, one line and a button back to the top of the language part (the store boxes). */
+.finale{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,12vw,160px) 0 0;text-align:center}
+.finale-word{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(6rem,34vw,22rem);line-height:.8;letter-spacing:-.05em;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;user-select:none}
+.finale-body .title{margin-top:.25em}
+.finale-body p{max-width:30em;margin:14px auto 0;font-size:1.1rem;color:var(--muted)}
+.finale-body .button{margin-top:22px}
+
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes tilt{
+  0%{transform:perspective(1200px) rotateY(-20deg) rotateX(8deg) rotateZ(-3deg)}
+  50%{transform:perspective(1200px) rotateY(-4deg) rotateX(2deg) rotateZ(0deg)}
+  100%{transform:perspective(1200px) rotateY(22deg) rotateX(-6deg) rotateZ(3deg) translateY(-6%) scale(.92)}
+}
+@keyframes slide-left{from{transform:translateX(14%)}to{transform:translateX(-24%)}}
+@keyframes slide-right{from{transform:translateX(-14%)}to{transform:translateX(24%)}}
+@keyframes lift{to{transform:translateY(-10%);opacity:.4}}
+@keyframes card-in{from{opacity:.25;transform:perspective(1000px) rotateX(26deg) translateY(14%) scale(.86)}to{opacity:1;transform:none}}
+@keyframes drift-up{from{transform:translateY(30%)}to{transform:translateY(-30%)}}
+@keyframes settle{from{opacity:.3;transform:translateY(12%) rotate(-6deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:.15;transform:translateY(18%) scale(.6)}to{opacity:1;transform:none}}
+/* Reduced motion: the global rule above stops every animation; the marquee then shows each name once, wrapped. */
+@media (prefers-reduced-motion:reduce){
+  .marquee{rotate:0deg}
+  .marquee-track{flex-wrap:wrap;justify-content:center;width:auto;white-space:normal;padding:0 var(--gutter)}
+  .marquee-track span:nth-child(n+9){display:none}
+}
 
 /* ---------- Season: winter (Task 328) ---------- */
 /* Switched on by data-season="winter" on each page's <body>; to switch it off, remove that

@@ -37,6 +37,7 @@
 </header>
 
 <main>
+<!-- Task 382: the scroll-driven look (kinetic words, tilting phone, marquee, stacked feature cards, closing call to action), CSS only, no script. -->
 <!-- Task 376: the lighter home page. The full story, "Safe and respectful", the FAQ and help moved to about.html. -->
 <section id="en" lang="en">
 <div class="hero">
@@ -54,10 +55,13 @@
 <p class="note">Lails is coming soon to the App Store and Google Play. Lails is for adults 18 and older.</p>
 </div>
 <div class="stage">
+<p class="kinetic" aria-hidden="true"><span class="kinetic-a">LAILS</span><span class="kinetic-b">NAILS</span></p>
 <figure class="device"><img src="img/feed-en.jpg" width="450" height="800" fetchpriority="high" decoding="async" alt="The Lails Feed: a nail tech's post with a photo of pink French nails with gold flakes, with likes and comments, and the tabs Feed, Chợ chồm hổm, Tìm ông bà nội, Tám, More and Profile."></figure>
 </div>
 </div>
 </div>
+
+<div class="marquee" aria-hidden="true"><p class="marquee-track"><span>Bảng tin</span><span>Feed</span><span>Tám</span><span>Tìm ông bà nội</span><span>Mướn phòng</span><span>Chợ chồm hổm</span><span>Salon English</span><span>Se duyên</span><span>Bảng tin</span><span>Feed</span><span>Tám</span><span>Tìm ông bà nội</span><span>Mướn phòng</span><span>Chợ chồm hổm</span><span>Salon English</span><span>Se duyên</span></p></div>
 
 <div class="block features">
 <div class="wrap">
@@ -78,13 +82,15 @@
 <li>Chat with nail techs <span>Tám · Messages</span></li>
 <li>Meet singles, if you like <span>Se duyên · Singles</span></li>
 <li>Rate after a deal <span>Reviews</span></li>
+<li>Practice salon English <span>Salon English · Tiếng Anh tiệm nail</span></li>
 </ul>
 <p class="extras-note reveal">Se duyên is optional: only members who join can see Se duyên profiles and photos.</p>
 </div>
 </div>
 
 <!-- about:start (Task 376: the short founder story; the full story is on about.html) -->
-<div class="block about" id="about">
+<div class="block about about-band" id="about">
+<p class="about-num" aria-hidden="true">50+</p>
 <div class="wrap about-grid">
 <figure class="portrait reveal"><img src="img/about-founder.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Steven Nguyen, founder of Lails, on the beach at sunset"></figure>
 <div class="story-short reveal">
@@ -108,6 +114,14 @@
 <p class="band-links"><a href="about.html#safety">How we keep Lails safe</a><a href="about.html#faq">Questions (FAQ)</a></p>
 </div>
 </div>
+<div class="finale">
+<p class="finale-word" aria-hidden="true">LAILS</p>
+<div class="wrap finale-body reveal">
+<h2 class="title">See you on Lails</h2>
+<p>Share your work, find your next job and stay close to the nail techs you know.</p>
+<a class="button" href="#en">Get Lails</a>
+</div>
+</div>
 </section>
 
 <hr class="lang-divider">
@@ -127,10 +141,13 @@
 <p class="note">Lails sắp có trên App Store và Google Play. Lails chỉ dành cho người từ 18 tuổi trở lên.</p>
 </div>
 <div class="stage">
+<p class="kinetic" aria-hidden="true"><span class="kinetic-a">LAILS</span><span class="kinetic-b">NAILS</span></p>
 <figure class="device"><img src="img/feed-vi.jpg" width="450" height="800" loading="lazy" decoding="async" alt="Bảng tin Lails: bài đăng của một thợ nail với hình bộ móng French hồng có nhũ vàng, lượt thích và bình luận, cùng các thẻ Bảng tin, Chợ chồm hổm, Tìm ông bà nội, Tám, Thêm và Trang cá nhân."></figure>
 </div>
 </div>
 </div>
+
+<div class="marquee" aria-hidden="true"><p class="marquee-track"><span>Bảng tin</span><span>Feed</span><span>Tám</span><span>Tìm ông bà nội</span><span>Mướn phòng</span><span>Chợ chồm hổm</span><span>Salon English</span><span>Se duyên</span><span>Bảng tin</span><span>Feed</span><span>Tám</span><span>Tìm ông bà nội</span><span>Mướn phòng</span><span>Chợ chồm hổm</span><span>Salon English</span><span>Se duyên</span></p></div>
 
 <div class="block features">
 <div class="wrap">
@@ -151,13 +168,15 @@
 <li>Tám chuyện với thợ nail <span>Tám · Tin nhắn</span></li>
 <li>Làm quen, nếu bạn muốn <span>Se duyên · Người độc thân</span></li>
 <li>Đánh giá sau giao dịch <span>Đánh giá</span></li>
+<li>Học tiếng Anh dùng ở tiệm <span>Tiếng Anh tiệm nail</span></li>
 </ul>
 <p class="extras-note reveal">Se duyên không bắt buộc: chỉ thành viên tham gia mới xem được hồ sơ và ảnh Se duyên.</p>
 </div>
 </div>
 
 <!-- about:start (Task 376: câu chuyện ngắn; câu chuyện đầy đủ ở about.html) -->
-<div class="block about" id="about-vi">
+<div class="block about about-band" id="about-vi">
+<p class="about-num" aria-hidden="true">50+</p>
 <div class="wrap about-grid">
 <figure class="portrait reveal"><img src="img/about-founder.jpg" width="600" height="750" loading="lazy" decoding="async" alt="Steven Nguyen, người sáng lập Lails, trên bãi biển lúc hoàng hôn"></figure>
 <div class="story-short reveal">
@@ -179,6 +198,14 @@
 <h2 class="title">An toàn, tử tế và miễn phí</h2>
 <p>Báo cáo hoặc chặn bất kỳ ai ngay trên trang cá nhân hay bài đăng của họ, và đội ngũ Lails xem xét các báo cáo.</p>
 <p class="band-links"><a href="about.html#safety-vi">Cách Lails giữ an toàn</a><a href="about.html#faq-vi">Hỏi đáp</a></p>
+</div>
+</div>
+<div class="finale">
+<p class="finale-word" aria-hidden="true">LAILS</p>
+<div class="wrap finale-body reveal">
+<h2 class="title">Hẹn gặp anh chị trên Lails</h2>
+<p>Khoe tác phẩm, tìm việc mới và giữ liên lạc với anh chị em trong nghề.</p>
+<a class="button" href="#vi">Tải Lails</a>
 </div>
 </div>
 </section>
