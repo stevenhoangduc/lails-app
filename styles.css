@@ -107,11 +107,6 @@ p{margin:.6em 0;text-wrap:pretty}
 @keyframes shine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 .lead{font-size:clamp(1.05rem,.95rem + .45vw,1.3rem);line-height:1.6;color:var(--muted);max-width:34em;margin:0 0 28px}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px}
-/* Task 376b (pre-launch): the "Coming soon" boxes, until launch morning swaps in the official store badges. */
-.store{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:10px 24px 10px 12px;border-radius:999px;background:var(--ink);color:var(--on-ink);box-shadow:var(--shadow);text-align:left}
-.store i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:1rem;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff}
-.store b{display:block;font-size:1.02rem;line-height:1.15;letter-spacing:.01em}
-.store span{display:block;font-size:.8rem;line-height:1.2;color:var(--ink-muted)}
 .note{font-size:.92rem;color:var(--muted);margin:0}
 
 /* ---------- Home: features ---------- */
@@ -343,9 +338,6 @@ section{scroll-margin-top:84px}
 /* ---------- Phone tweaks ---------- */
 @media (max-width:639px){
   .stores{gap:10px}
-  .store{min-height:52px;padding:8px 18px 8px 8px;gap:10px}
-  .store i{width:32px;height:32px}
-  .store b{font-size:.95rem}
 }
 
 /* ---------- Official store badges (launch) ---------- */
@@ -391,7 +383,7 @@ section{scroll-margin-top:84px}
 .about-band .story-short .invite,.about-band .signature{color:#F7A8CB}
 .about-band .signature::before{background:linear-gradient(90deg,#F7A8CB,#E7C6EE)}
 
-/* The closing call to action: a huge LAILS, one line and a button back to the top of the language part (the store boxes). */
+/* The closing call to action: a huge LAILS, one line and a button back to the top of the language part (the store badges). */
 .finale{position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,12vw,160px) 0 0;text-align:center}
 .finale-word{margin:0;font-family:var(--serif);font-weight:600;font-size:clamp(6rem,34vw,22rem);line-height:.8;letter-spacing:-.05em;background:linear-gradient(100deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;user-select:none}
 .finale-body .title{margin-top:.25em}
